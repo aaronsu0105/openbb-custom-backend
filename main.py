@@ -42,3 +42,12 @@ def get_widgets():
         }
       }
     })
+
+@app.get("/")
+def read_root():
+    """Provides a health check and welcome message at the root URL."""
+    return {
+        "status": "API Online", 
+        "message": "Welcome to the Quantitative Signals Protocol API.",
+        "endpoints": ["/my_data", "/widgets.json"]
+    }
