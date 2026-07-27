@@ -1,0 +1,13 @@
+{
+    "my_custom_widget": {
+        "name": "My VS Code Data",
+        "description": "Algorithmic trading signals",
+        "category": "Custom Data",
+        "type": "table",
+        "endpoint": "my_data",
+        "gridData": {
+            "w": 12,
+            "h": 8
+        }
+    }
+}
