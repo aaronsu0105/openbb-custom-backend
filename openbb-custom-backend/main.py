@@ -1,12 +1,13 @@
 import json
-from pathlib import Path
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-app = FastAPI(title="OpenBB Custom Backend")
+# Initialize the API
+app = FastAPI(title="Quantitative Signals Protocol")
 
-# Allow OpenBB Workspace to access your local API
+# OpenBB Workspace requires CORS to allow the frontend to fetch this data
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://pro.openbb.co"],
@@ -15,20 +16,29 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Your Custom Data Endpoint
 @app.get("/my_data")
-def get_my_data():
-    """Returns live market indicators or algorithmic signals."""
+def get_quantitative_signals():
+    """Returns a JSON array of quantitative crypto and options signals."""
+    # Data is structured here; can be swapped for a SQLAlchemy PostgreSQL query.
     return [
-        {"asset": "BTC", "price": 64500, "signal": "BUY", "momentum": 0.85},
-        {"asset": "ETH", "price": 3420, "signal": "HOLD", "momentum": 0.42},
-        {"asset": "AAPL", "price": 185, "signal": "SELL", "momentum": -0.15}
+        {"ticker": "BTC", "asset_class": "Crypto", "current_price": 64500.0, "model_confidence": 0.85},
+        {"ticker": "ETH", "asset_class": "Crypto", "current_price": 3420.0, "model_confidence": 0.42},
+        {"ticker": "SOL", "asset_class": "Crypto", "current_price": 145.0, "model_confidence": 0.78}
     ]
 
-# OpenBB Widget Configuration Endpoint
 @app.get("/widgets.json")
 def get_widgets():
-    """Serves the configuration file to the OpenBB Workspace."""
-    return JSONResponse(
-        content=json.load((Path(__file__).parent.resolve() / "widgets.json").open())
-    )
+    """Serves the widget configuration directly as a dictionary."""
+    return JSONResponse(content={
+      "quantitative_signals_widget": {
+        "name": "Live Trading Signals",
+        "description": "Real-time quantitative model outputs",
+        "category": "Custom Data",
+        "type": "table",
+        "endpoint": "my_data",
+        "gridData": {
+          "w": 12,
+          "h": 8
+        }
+      }
+    })
