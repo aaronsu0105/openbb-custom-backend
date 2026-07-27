@@ -1,7 +1,7 @@
 {
-    "my_custom_widget": {
-        "name": "My VS Code Data",
-        "description": "Algorithmic trading signals",
+    "quantitative_signals_widget": {
+        "name": "Live Trading Signals",
+        "description": "Real-time quantitative model outputs",
         "category": "Custom Data",
         "type": "table",
         "endpoint": "my_data",
