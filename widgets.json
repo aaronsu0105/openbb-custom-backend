@@ -8,6 +8,31 @@
         "gridData": {
             "w": 12,
             "h": 8
+        },
+        "data": {
+            "table": {
+                "columnDefs": [
+                    {
+                        "field": "ticker",
+                        "headerName": "Ticker",
+                        "onClick": {
+                            "paramName": "symbol"
+                        }
+                    },
+                    {
+                        "field": "asset_class",
+                        "headerName": "Asset Class"
+                    },
+                    {
+                        "field": "current_price",
+                        "headerName": "Current Price"
+                    },
+                    {
+                        "field": "model_confidence",
+                        "headerName": "Model Confidence"
+                    }
+                ]
+            }
         }
     }
 }
